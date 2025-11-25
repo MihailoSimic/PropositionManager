@@ -17,10 +17,11 @@ public interface PropositionRepository extends JpaRepository<Proposition, Long> 
                    "GROUP BY p.status", nativeQuery = true)
     List<Object[]> findAveragePremiumByStatus();
 
-    @Query(value = "SELECT DATE(p.created_at) as createdDate, COUNT(p.id) as count " +
-                   "FROM propositions p " +
-                   "GROUP BY DATE(p.created_at) " +
-                   "ORDER BY DATE(p.created_at)", nativeQuery = true)
+    @Query(value = "SELECT DATE(created_at/1000, 'unixepoch') as createdDate, COUNT(id) as count " +
+                   "FROM propositions " +
+                   "GROUP BY DATE(created_at/1000, 'unixepoch') " +
+                   "ORDER BY DATE(created_at/1000, 'unixepoch')", 
+           nativeQuery = true)
     List<Object[]> findDailyCreatedCount();
 }
 

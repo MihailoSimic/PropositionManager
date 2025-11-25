@@ -45,7 +45,9 @@ export default function PropositionCreate(): JSX.Element {
     mutationFn: createProposition,
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ["propositions"] })
-      navigate(`/propositions/${data.id}`)
+      navigate(`/propositions/${data.id}`, { 
+        state: { showSuccessMessage: true } 
+      })
     },
     onError: (error: any) => {
       setErrorMessage(error?.message || "Failed to create proposition")
@@ -118,11 +120,11 @@ export default function PropositionCreate(): JSX.Element {
           </MessageStrip>
         )}
 
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16, flexWrap: "wrap", gap: 8 }}>
           <Title level="H2" style={{ margin: 0, color: "#0f2a57" }}>
             Create New Proposition
           </Title>
-          <div style={{ display: "flex", gap: 8 }}>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             <Button design="Emphasized" icon="save" onClick={handleSubmit} disabled={createMutation.isPending}>
               {createMutation.isPending ? "Creating..." : "Create"}
             </Button>
@@ -132,8 +134,8 @@ export default function PropositionCreate(): JSX.Element {
           </div>
         </div>
 
-        <div style={{ display: "flex", gap: 20, marginTop: 8 }}>
-          <div style={{ flex: 1, minWidth: 360 }}>
+        <div style={{ display: "flex", gap: 20, marginTop: 8, flexDirection: "row", flexWrap: "wrap" }}>
+          <div style={{ flex: 1, minWidth: 300, maxWidth: "100%" }}>
             <Form style={{ background: "transparent" }}>
               <Title level="H4" style={{ marginBottom: 8, color: "#0f2a57" }}>
                 Proposition Details
@@ -206,8 +208,8 @@ export default function PropositionCreate(): JSX.Element {
             </Form>
           </div>
 
-          <div style={{ flex: 1, minWidth: 360 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <div style={{ flex: 1, minWidth: 300, maxWidth: "100%" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
               <Title level="H4" style={{ marginTop: 6, color: "#0f2a57" }}>Plans</Title>
               <Button design="Transparent" icon="add" onClick={() => setPlanDialogOpen(true)}>
                 Add Plan
@@ -221,14 +223,16 @@ export default function PropositionCreate(): JSX.Element {
                 padding: 8,
                 boxShadow: "0 4px 12px rgba(31,59,138,0.04)",
                 border: "1px solid rgba(31,59,138,0.06)",
+                overflow: "auto",
+                maxWidth: "100%",
               }}
             >
               {plans.length > 0 ? (
                 <AnalyticalTable
                   data={plansData}
                   columns={[
-                    { Header: "Name", accessor: "name", minWidth: 200 },
-                    { Header: "Base Premium", accessor: "basePremium", minWidth: 120 },
+                    { Header: "Name", accessor: "name", minWidth: 150 },
+                    { Header: "Base Premium", accessor: "basePremium", minWidth: 100 },
                     {
                       Header: "Actions",
                       accessor: "actions",
@@ -246,6 +250,7 @@ export default function PropositionCreate(): JSX.Element {
                   minRows={plansData.length || 1}
                   visibleRowCountMode="Fixed"
                   alternateRowColor
+                  style={{ width: "100%" }}
                 />
               ) : (
                 <div style={{ padding: 16, textAlign: "center", color: "#667085" }}>
