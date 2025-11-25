@@ -23,7 +23,7 @@ public class AnalyticsService {
         return results.stream()
                 .map(row -> new AveragePremiumDTO(
                         Status.valueOf((String) row[0]),
-                        ((Number) row[1]).doubleValue()
+                        row[1] != null ? ((Number) row[1]).doubleValue() : 0.0
                 ))
                 .collect(Collectors.toList());
     }
@@ -31,10 +31,16 @@ public class AnalyticsService {
     public List<DailyPropositionCountDTO> getDailyCreatedCount() {
         List<Object[]> results = propositionRepository.findDailyCreatedCount();
         return results.stream()
-                .map(row -> new DailyPropositionCountDTO(
-                        LocalDate.parse((String) row[0]),
-                        ((Number) row[1]).longValue()
-                ))
+                .filter(row -> row[0] != null)
+                .map(row -> {
+                    String dateString = (String) row[0];
+                    LocalDate date = LocalDate.parse(dateString);
+                    
+                    return new DailyPropositionCountDTO(
+                            date,
+                            ((Number) row[1]).longValue()
+                    );
+                })
                 .collect(Collectors.toList());
     }
 }

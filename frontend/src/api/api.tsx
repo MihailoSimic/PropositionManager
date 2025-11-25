@@ -27,6 +27,16 @@ export type PropositionInput = {
   plans?: PlanInput[]
 }
 
+export type AveragePremiumData = {
+  status: string
+  averagePremium: number
+}
+
+export type DailyCountData = {
+  createdDate: string
+  count: number
+}
+
 const BASE = "http://localhost:8080"
 
 export const fetchPropositions = async (): Promise<Proposition[]> => {
@@ -49,17 +59,17 @@ export const fetchPropositionById = async (id: string): Promise<Proposition> => 
 
 export const updateProposition = async (
   id: string,
-  payload: Partial<Proposition>
+  payload: any
 ): Promise<Proposition> => {
   const res = await fetch(`${BASE}/propositions/${id}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify(payload),
     cache: "no-store",
-  })
-  if (!res.ok) throw new Error(`Failed to update proposition, HTTP ${res.status}`)
-  return res.json()
-}
+  });
+  if (!res.ok) throw new Error(`Failed to update proposition, HTTP ${res.status}`);
+  return res.json();
+};
 
 export const deleteProposition = async (id: string): Promise<void> => {
   const res = await fetch(`${BASE}/propositions/${id}`, {
@@ -80,5 +90,22 @@ export const createProposition = async (
     cache: "no-store",
   })
   if (!res.ok) throw new Error(`Failed to create proposition, HTTP ${res.status}`)
+  return res.json()
+}
+
+export const fetchAveragePremiumByStatus = async (): Promise<AveragePremiumData[]> => {
+  const res = await fetch(`${BASE}/api/analytics/average-premium-by-status`, {
+    headers: { Accept: "application/json" },
+    cache: "no-store",
+  })
+  if (!res.ok) throw new Error(`Failed to fetch average premium data, HTTP ${res.status}`)
+  return res.json()
+}
+export const fetchDailyCreatedCount = async (): Promise<DailyCountData[]> => {
+  const res = await fetch(`${BASE}/api/analytics/daily-created-propositions`, {
+    headers: { Accept: "application/json" },
+    cache: "no-store",
+  })
+  if (!res.ok) throw new Error(`Failed to fetch daily created data, HTTP ${res.status}`)
   return res.json()
 }

@@ -57,6 +57,15 @@ public class PropositionService {
         existingProposition.setLineOfBusiness(proposition.getLineOfBusiness());
         existingProposition.setStatus(proposition.getStatus());
 
+        if (proposition.getPlans() != null) {
+            existingProposition.getPlans().clear();
+            
+            for (Plan plan : proposition.getPlans()) {
+                plan.setProposition(existingProposition);
+                existingProposition.getPlans().add(plan);
+            }
+        }
+
         return propositionRepository.save(existingProposition);
     }
 
