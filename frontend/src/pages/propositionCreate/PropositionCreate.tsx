@@ -52,7 +52,6 @@ export default function PropositionCreate(): JSX.Element {
     },
     onError: (error: any) => {
       setErrorMessage(error?.message || "Failed to create proposition")
-      setTimeout(() => setErrorMessage(null), 3000)
     },
   })
 
@@ -73,13 +72,11 @@ export default function PropositionCreate(): JSX.Element {
   const handleSubmit = () => {
     if (!formState.name.trim()) {
       setErrorMessage("Proposition name is required")
-      setTimeout(() => setErrorMessage(null), 3000)
       return
     }
 
     if (plans.length === 0) {
       setErrorMessage("A proposition must have at least one plan")
-      setTimeout(() => setErrorMessage(null), 3000)
       return
     }
 
@@ -91,8 +88,10 @@ export default function PropositionCreate(): JSX.Element {
     createMutation.mutate(payload)
   }
 
-  const readSelectValue = (e: any) =>
-    e?.target?.value ?? e?.detail?.selectedOption?.value ?? e?.detail?.selected?.value ?? ""
+  const readSelectValue = (e: any) => {
+    if (!e) return ""
+    return e?.detail?.selectedOption?.value ?? e?.detail?.selected?.value ?? e?.target?.value ?? ""
+  }
 
   const plansData = plans.map((p) => ({
     tempId: p.tempId,
@@ -104,7 +103,7 @@ export default function PropositionCreate(): JSX.Element {
     <div style={pageWrapperStyle}>
       <div style={pageContainerStyle}>
         {errorMessage && (
-          <MessageStrip design="Negative" hideCloseButton style={{ marginBottom: 16 }}>
+          <MessageStrip design="Negative" onClose={() => setErrorMessage(null)} style={{ marginBottom: 16 }}>
             {errorMessage}
           </MessageStrip>
         )}

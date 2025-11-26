@@ -67,3 +67,58 @@ export const formLabelStyle: CSSProperties = {
   color: "#667085",
   marginBottom: 2,
 }
+
+export const notFoundWrapperStyle: CSSProperties = {
+  height: "100%",
+  minHeight: "60vh",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  padding: 24,
+  boxSizing: "border-box",
+}
+
+export const notFoundContainerStyle: CSSProperties = {
+  maxWidth: 840,
+  width: "100%",
+  background: "#fff",
+  borderRadius: 12,
+  padding: "48px 32px",
+  boxShadow: "0 10px 30px rgba(15, 23, 42, 0.08)",
+  display: "flex",
+  gap: 24,
+  alignItems: "center",
+}
+
+export const notFoundAvatarStyle: CSSProperties = {
+  width: 110,
+  height: 110,
+  fontSize: 44,
+  fontWeight: 700,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  background: "linear-gradient(135deg, rgba(55,96,182,1) 0%, rgba(31,59,138,1) 100%)",
+  boxShadow: "0 6px 18px rgba(31,59,138,0.12)",
+}
+
+export const notFoundContentStyle: CSSProperties = {
+  flex: 1,
+}
+
+export const notFoundTitleStyle: CSSProperties = {
+  margin: 0,
+  color: "#102a43",
+}
+
+export const notFoundTextStyle: CSSProperties = {
+  marginTop: 12,
+  marginBottom: 20,
+  color: "#334e68",
+  lineHeight: 1.5,
+}
+
+export const notFoundButtonContainerStyle: CSSProperties = {
+  display: "flex",
+  gap: 12,
+}

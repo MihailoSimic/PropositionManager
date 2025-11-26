@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { BusyIndicator, IllustratedMessage, Title } from "@ui5/webcomponents-react";
+import { BusyIndicator, MessageStrip, Title } from "@ui5/webcomponents-react";
 import "@ui5/webcomponents-icons/dist/AllIcons.js";
 import { fetchAveragePremiumByStatus, fetchDailyCreatedCount } from "api/api";
 import { pageWrapperStyle, pageContainerStyle, pageTitleStyle } from "styles/styles";
@@ -17,6 +18,8 @@ import {
 } from "recharts";
 
 export default function Home() {
+  const [showError, setShowError] = useState(true);
+
   const { data: premiumData, isLoading: loadingPremium, isError: errorPremium } = useQuery({
     queryKey: ["averagePremium"],
     queryFn: fetchAveragePremiumByStatus,
@@ -35,13 +38,7 @@ export default function Home() {
     );
   }
 
-  if (errorPremium || errorDaily) {
-    return (
-      <div style={{ padding: 24 }}>
-        <IllustratedMessage name="ErrorScreen" titleText="Failed to load analytics data" />
-      </div>
-    );
-  }
+  const hasError = errorPremium || errorDaily;
 
   const barChartData = (premiumData || []).map((item) => ({
     status: item.status,
@@ -61,6 +58,16 @@ export default function Home() {
   return (
     <div style={pageWrapperStyle}>
       <div style={pageContainerStyle}>
+        {hasError && showError && (
+          <MessageStrip 
+            design="Negative" 
+            onClose={() => setShowError(false)}
+            style={{ marginBottom: 16 }}
+          >
+            Failed to load analytics data
+          </MessageStrip>
+        )}
+
         <Title style={pageTitleStyle}>
           Home Page - Analytics
         </Title>

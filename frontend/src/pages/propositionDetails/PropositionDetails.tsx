@@ -57,7 +57,6 @@ export default function PropositionDetails(): JSX.Element {
   useEffect(() => {
     if (location.state?.showSuccessMessage) {
       setCreatedMessage(true);
-      setTimeout(() => setCreatedMessage(false), 4000);
       window.history.replaceState({}, document.title);
     }
   }, [location]);
@@ -138,7 +137,6 @@ export default function PropositionDetails(): JSX.Element {
 
     if (!formState.plans || formState.plans.length === 0) {
       setErrorMessage("A proposition must have at least one plan");
-      setTimeout(() => setErrorMessage(null), 3000);
       return;
     }
 
@@ -160,11 +158,9 @@ export default function PropositionDetails(): JSX.Element {
       queryClient.invalidateQueries({ queryKey: ["propositions"] });
       
       setSuccessMessage(true);
-      setTimeout(() => setSuccessMessage(false), 3000);
     } catch (e: any) {
       setEditMode(true);
       setErrorMessage(e?.message || "Failed to save changes");
-      setTimeout(() => setErrorMessage(null), 3000);
     }
   };
 
@@ -188,7 +184,7 @@ export default function PropositionDetails(): JSX.Element {
         {createdMessage && (
           <MessageStrip 
             design="Positive" 
-            hideCloseButton
+            onClose={() => setCreatedMessage(false)}
             style={{ marginBottom: 16 }}
           >
             Proposition created successfully!
@@ -198,7 +194,7 @@ export default function PropositionDetails(): JSX.Element {
         {successMessage && (
           <MessageStrip 
             design="Positive" 
-            hideCloseButton
+            onClose={() => setSuccessMessage(false)}
             style={{ marginBottom: 16 }}
           >
             Changes saved successfully!
@@ -208,7 +204,7 @@ export default function PropositionDetails(): JSX.Element {
         {errorMessage && (
           <MessageStrip 
             design="Negative" 
-            hideCloseButton
+            onClose={() => setErrorMessage(null)}
             style={{ marginBottom: 16 }}
           >
             {errorMessage}
