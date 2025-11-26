@@ -1,11 +1,11 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom"
 import AppLayout from "./layout/AppLayout"
 
-import Home from "pages/Home"
-import PropositionList from "pages/PropositionList"
-import PropositionDetails from "pages/PropositionDetails"
-import PropositionCreate from "pages/PropositionCreate"
-import PageNotFound from "pages/PageNotFound"
+import Home from "pages/home/Home"
+import PropositionList from "pages/propositionList/PropositionList"
+import PropositionDetails from "pages/propositionDetails/PropositionDetails"
+import PropositionCreate from "pages/propositionCreate/PropositionCreate"
+import PageNotFound from "pages/pageNotFound/PageNotFound"
 
 function App() {
   return (
