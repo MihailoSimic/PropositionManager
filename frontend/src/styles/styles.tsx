@@ -29,3 +29,41 @@ export const tableStyle: CSSProperties & Record<string, any> = {
   ["--sapTableRowBackgroundAlt"]: "rgba(55,96,182,0.05)",
   ["--sapTableCellColor"]: "#0A3D62",
 }
+
+export const pageWrapperStyle: CSSProperties = {
+  minHeight: "100%",
+  display: "flex",
+  justifyContent: "center",
+  padding: 24,
+  boxSizing: "border-box",
+}
+
+export const pageContainerStyle: CSSProperties = {
+  width: "100%",
+  maxWidth: 1400,
+  background: "linear-gradient(180deg, rgba(243,250,255,0.6), rgba(245,250,255,0.95))",
+  borderRadius: 12,
+  boxShadow: "0 10px 30px rgba(31,59,138,0.08)",
+  padding: 32,
+  border: "1px solid rgba(31,59,138,0.08)",
+}
+
+export const pageTitleStyle: CSSProperties = {
+  margin: "0 0 20px 0",
+  fontSize: "2rem",
+  fontWeight: 600,
+  color: "#0f2a57",
+  letterSpacing: "-0.01em",
+}
+
+export const formFieldContainerStyle: CSSProperties = {
+  display: "flex",
+  flexDirection: "column",
+  gap: 6,
+}
+
+export const formLabelStyle: CSSProperties = {
+  fontSize: "0.75rem",
+  color: "#667085",
+  marginBottom: 2,
+}

@@ -2,13 +2,14 @@ package com.fioneer.backend.repositories;
 
 import com.fioneer.backend.models.Proposition;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
 @Repository
-public interface PropositionRepository extends JpaRepository<Proposition, Long> {
+public interface PropositionRepository extends JpaRepository<Proposition, Long>, JpaSpecificationExecutor<Proposition> {
 
     boolean existsByName(String name);
 

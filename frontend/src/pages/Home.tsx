@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { BusyIndicator, IllustratedMessage, Title } from "@ui5/webcomponents-react";
 import "@ui5/webcomponents-icons/dist/AllIcons.js";
 import { fetchAveragePremiumByStatus, fetchDailyCreatedCount } from "api/api";
+import { pageWrapperStyle, pageContainerStyle, pageTitleStyle } from "styles/styles";
 import {
   BarChart,
   Bar,
@@ -49,7 +50,7 @@ export default function Home() {
 
   const lineChartData = (dailyData || []).map((item) => {
   const [y, m, d] = item.date;
-  const dateStr = new Date(y, m - 1, d).toISOString().slice(0, 10); // YYYY-MM-DD
+  const dateStr = new Date(Number(y), Number(m) - 1, Number(d)).toISOString().slice(0, 10);
   
   return {
     date: dateStr,
@@ -58,10 +59,11 @@ export default function Home() {
 });
 
   return (
-    <div>
-      <Title level="H2" style={{ marginBottom: 24, color: "#0f2a57" }}>
-        Home Page - Analytics
-      </Title>
+    <div style={pageWrapperStyle}>
+      <div style={pageContainerStyle}>
+        <Title style={pageTitleStyle}>
+          Home Page - Analytics
+        </Title>
 
       <div
         style={{
@@ -70,7 +72,6 @@ export default function Home() {
           gap: 24,
         }}
       >
-        {/* Bar Chart */}
         <div
           style={{
             background: "#fff",
@@ -121,7 +122,6 @@ export default function Home() {
           )}
         </div>
 
-        {/* Line Chart */}
         <div
           style={{
             background: "#fff",
@@ -178,6 +178,7 @@ export default function Home() {
             </div>
           )}
         </div>
+      </div>
       </div>
     </div>
   );

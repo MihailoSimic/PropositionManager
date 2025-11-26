@@ -7,6 +7,9 @@ import com.fioneer.backend.repositories.PropositionRepository;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
@@ -75,5 +78,50 @@ public class PropositionService {
             throw new RuntimeException("Proposition not found");
         }
         propositionRepository.deleteById(id);
+    }
+
+    public Page<Proposition> getPropositionsWithFilters(
+            String searchBy,
+            String searchValue,
+            String status,
+            String lineOfBusiness,
+            Pageable pageable) {
+        
+        Specification<Proposition> spec = Specification.where(null);
+        
+        if (searchBy != null && !searchBy.isEmpty() && searchValue != null && !searchValue.isEmpty()) {
+            String lowerSearchValue = searchValue.toLowerCase();
+            spec = spec.and((root, query, cb) -> {
+                switch (searchBy.toLowerCase()) {
+                    case "name":
+                        return cb.like(cb.lower(root.get("name")), "%" + lowerSearchValue + "%");
+                    case "lineofbusiness":
+                    case "line_of_business":
+                        return cb.like(cb.lower(root.get("lineOfBusiness")), "%" + lowerSearchValue + "%");
+                    case "status":
+                        return cb.like(cb.lower(root.get("status")), "%" + lowerSearchValue + "%");
+                    default:
+                        return cb.or(
+                            cb.like(cb.lower(root.get("name")), "%" + lowerSearchValue + "%"),
+                            cb.like(cb.lower(root.get("lineOfBusiness")), "%" + lowerSearchValue + "%"),
+                            cb.like(cb.lower(root.get("status")), "%" + lowerSearchValue + "%")
+                        );
+                }
+            });
+        }
+        
+        if (status != null && !status.isEmpty()) {
+            spec = spec.and((root, query, cb) -> 
+                cb.equal(cb.lower(root.get("status")), status.toLowerCase())
+            );
+        }
+        
+        if (lineOfBusiness != null && !lineOfBusiness.isEmpty()) {
+            spec = spec.and((root, query, cb) -> 
+                cb.equal(cb.lower(root.get("lineOfBusiness")), lineOfBusiness.toLowerCase())
+            );
+        }
+        
+        return propositionRepository.findAll(spec, pageable);
     }
 }
