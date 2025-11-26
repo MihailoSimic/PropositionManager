@@ -29,18 +29,57 @@ export type PropositionInput = {
 
 export type AveragePremiumData = {
   status: string
-  averagePremium: number
+  avgPremium: number
 }
 
 export type DailyCountData = {
-  createdDate: string
+  date: string
   count: number
+}
+
+export type PagedPropositions = {
+  content: Proposition[]
+  totalElements: number
+  totalPages: number
+  size: number
+  number: number
+}
+
+export type PropositionSearchParams = {
+  search_by?: string
+  search_value?: string
+  status?: string
+  lineOfBusiness?: string
+  page?: number
+  size?: number
+  sortBy?: string
+  sortDirection?: 'asc' | 'desc'
 }
 
 const BASE = "http://localhost:8080"
 
 export const fetchPropositions = async (): Promise<Proposition[]> => {
   const res = await fetch(`${BASE}/propositions`, {
+    headers: { Accept: "application/json" },
+    cache: "no-store",
+  })
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+  return res.json()
+}
+
+export const searchPropositions = async (params: PropositionSearchParams): Promise<PagedPropositions> => {
+  const searchParams = new URLSearchParams()
+  
+  if (params.search_by) searchParams.append('search_by', params.search_by)
+  if (params.search_value) searchParams.append('search_value', params.search_value)
+  if (params.status) searchParams.append('status', params.status)
+  if (params.lineOfBusiness) searchParams.append('lineOfBusiness', params.lineOfBusiness)
+  if (params.page !== undefined) searchParams.append('page', params.page.toString())
+  if (params.size !== undefined) searchParams.append('size', params.size.toString())
+  if (params.sortBy) searchParams.append('sortBy', params.sortBy)
+  if (params.sortDirection) searchParams.append('sortDirection', params.sortDirection)
+  
+  const res = await fetch(`${BASE}/propositions/search?${searchParams.toString()}`, {
     headers: { Accept: "application/json" },
     cache: "no-store",
   })

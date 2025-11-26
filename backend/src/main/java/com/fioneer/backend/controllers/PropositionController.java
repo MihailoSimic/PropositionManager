@@ -2,6 +2,10 @@ package com.fioneer.backend.controllers;
 
 import com.fioneer.backend.models.Proposition;
 import com.fioneer.backend.services.PropositionService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -43,5 +47,29 @@ public class PropositionController {
     public ResponseEntity<Void> deleteProposition(@PathVariable Long id) {
         propositionService.deleteProposition(id);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<Page<Proposition>> searchPropositions(
+            @RequestParam(required = false) String search_by,
+            @RequestParam(required = false) String search_value,
+            @RequestParam(required = false) String status,
+            @RequestParam(required = false) String lineOfBusiness,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "desc") String sortDirection) {
+        
+        Sort.Direction direction = sortDirection.equalsIgnoreCase("asc") 
+            ? Sort.Direction.ASC 
+            : Sort.Direction.DESC;
+        
+        Pageable pageable = PageRequest.of(page, size, Sort.by(direction, sortBy));
+        
+        Page<Proposition> propositions = propositionService.getPropositionsWithFilters(
+            search_by, search_value, status, lineOfBusiness, pageable
+        );
+        
+        return new ResponseEntity<>(propositions, HttpStatus.OK);
     }
 }

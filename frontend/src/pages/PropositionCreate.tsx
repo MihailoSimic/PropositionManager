@@ -18,6 +18,7 @@ import {
   Bar,
 } from "@ui5/webcomponents-react"
 import { createProposition } from "api/api"
+import { pageWrapperStyle, pageContainerStyle, pageTitleStyle, formFieldContainerStyle, formLabelStyle } from "styles/styles"
 
 type PlanInput = {
   tempId: string;
@@ -94,26 +95,8 @@ export default function PropositionCreate(): JSX.Element {
   }))
 
   return (
-    <div
-      style={{
-        minHeight: "100%",
-        display: "flex",
-        justifyContent: "center",
-        padding: 24,
-        boxSizing: "border-box",
-      }}
-    >
-      <div
-        style={{
-          width: "100%",
-          maxWidth: 1100,
-          background: "linear-gradient(180deg, rgba(243,250,255,0.6), rgba(245,250,255,0.95))",
-          borderRadius: 12,
-          boxShadow: "0 10px 30px rgba(31,59,138,0.08)",
-          padding: 20,
-          border: "1px solid rgba(31,59,138,0.08)",
-        }}
-      >
+    <div style={pageWrapperStyle}>
+      <div style={pageContainerStyle}>
         {errorMessage && (
           <MessageStrip design="Negative" hideCloseButton style={{ marginBottom: 16 }}>
             {errorMessage}
@@ -121,7 +104,7 @@ export default function PropositionCreate(): JSX.Element {
         )}
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16, flexWrap: "wrap", gap: 8 }}>
-          <Title level="H2" style={{ margin: 0, color: "#0f2a57" }}>
+          <Title level="H2" style={pageTitleStyle}>
             Create New Proposition
           </Title>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -142,8 +125,8 @@ export default function PropositionCreate(): JSX.Element {
               </Title>
 
               <FormItem>
-                <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                  <Label style={{ fontSize: "0.75rem", color: "#667085", marginBottom: 2 }}>
+                <div style={formFieldContainerStyle}>
+                  <Label style={formLabelStyle}>
                     Name *
                   </Label>
                   <Input
@@ -156,8 +139,8 @@ export default function PropositionCreate(): JSX.Element {
               </FormItem>
 
               <FormItem>
-                <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                  <Label style={{ fontSize: "0.75rem", color: "#667085", marginBottom: 2 }}>
+                <div style={formFieldContainerStyle}>
+                  <Label style={formLabelStyle}>
                     Line of Business
                   </Label>
                   <Select
@@ -175,8 +158,8 @@ export default function PropositionCreate(): JSX.Element {
               </FormItem>
 
               <FormItem>
-                <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                  <Label style={{ fontSize: "0.75rem", color: "#667085", marginBottom: 2 }}>
+                <div style={formFieldContainerStyle}>
+                  <Label style={formLabelStyle}>
                     Status
                   </Label>
                   <Select
@@ -192,8 +175,8 @@ export default function PropositionCreate(): JSX.Element {
               </FormItem>
 
               <FormItem>
-                <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                  <Label style={{ fontSize: "0.75rem", color: "#667085", marginBottom: 2 }}>
+                <div style={formFieldContainerStyle}>
+                  <Label style={formLabelStyle}>
                     Description
                   </Label>
                   <TextArea
@@ -282,7 +265,7 @@ export default function PropositionCreate(): JSX.Element {
       >
         <div style={{ padding: "1rem", display: "flex", flexDirection: "column", gap: 16 }}>
           <div>
-            <Label style={{ fontSize: "0.75rem", color: "#667085", marginBottom: 4 }}>Plan Name</Label>
+            <Label style={formLabelStyle}>Plan Name</Label>
             <Input
               value={newPlan.name}
               onInput={(e: any) => setNewPlan((s) => ({ ...s, name: e.target.value }))}
@@ -291,7 +274,7 @@ export default function PropositionCreate(): JSX.Element {
             />
           </div>
           <div>
-            <Label style={{ fontSize: "0.75rem", color: "#667085", marginBottom: 4 }}>Base Premium ($)</Label>
+            <Label style={formLabelStyle}>Base Premium ($)</Label>
             <Input
               value={newPlan.basePremium.toString()}
               type="Number"
