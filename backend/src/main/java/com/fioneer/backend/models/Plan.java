@@ -1,6 +1,7 @@
 package com.fioneer.backend.models;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 
@@ -12,9 +13,12 @@ public class Plan {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "Plan name cannot be empty")
     @Column(nullable = false)
     private String name;
 
+    @NotNull(message = "Base premium is required")
+    @DecimalMin(value = "0.01", message = "Base premium must be greater than zero")
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal basePremium;
 

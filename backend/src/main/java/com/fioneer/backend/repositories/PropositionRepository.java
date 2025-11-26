@@ -24,6 +24,9 @@ public interface PropositionRepository extends JpaRepository<Proposition, Long>,
                    "ORDER BY DATE(created_at/1000, 'unixepoch')", 
            nativeQuery = true)
     List<Object[]> findDailyCreatedCount();
+
+    @Query("SELECT DISTINCT p FROM Proposition p LEFT JOIN FETCH p.plans")
+    List<Proposition> findAllWithPlans();
 }
 
 

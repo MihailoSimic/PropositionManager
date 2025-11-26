@@ -3,9 +3,7 @@ package com.fioneer.backend.services;
 import com.fioneer.backend.models.Proposition;
 import com.fioneer.backend.models.Plan;
 import com.fioneer.backend.repositories.PropositionRepository;
-
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
+import com.fioneer.backend.exceptions.DuplicateNameException;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -22,30 +20,56 @@ public class PropositionService {
         this.propositionRepository = propositionRepository;
     }
 
-    public Proposition createProposition(Proposition proposition) {
-        if (propositionRepository.existsByName(proposition.getName())) {
-            throw new RuntimeException("Proposition with this name already exists");
+    private void validateUniqueName(String name, Long excludeId) {
+        if (propositionRepository.existsByName(name)) {
+            if (excludeId != null) {
+                Proposition existing = propositionRepository.findAll().stream()
+                    .filter(p -> p.getName().equals(name))
+                    .findFirst()
+                    .orElse(null);
+                
+                if (existing != null && !existing.getId().equals(excludeId)) {
+                    throw new DuplicateNameException("A proposition with the name '" + name + "' already exists. Please use a different name.");
+                }
+            } else {
+                throw new DuplicateNameException("A proposition with the name '" + name + "' already exists. Please use a different name.");
+            }
         }
+    }
 
-        if (proposition.getPlans() != null) {
-            for (Plan plan : proposition.getPlans()) {
+    private void validateDuplicatePlanNames(List<Plan> plans) {
+        if (plans == null || plans.isEmpty()) {
+            return;
+        }
+        
+        long distinctNames = plans.stream()
+            .map(p -> p.getName().trim().toLowerCase())
+            .distinct()
+            .count();
+        
+        if (distinctNames < plans.size()) {
+            throw new IllegalArgumentException("Duplicate plan names are not allowed within the same proposition.");
+        }
+    }
+
+    private void setPropositionForPlans(Proposition proposition, List<Plan> plans) {
+        if (plans != null) {
+            for (Plan plan : plans) {
                 plan.setProposition(proposition);
             }
         }
+    }
+
+    public Proposition createProposition(Proposition proposition) {
+        validateUniqueName(proposition.getName(), null);
+        validateDuplicatePlanNames(proposition.getPlans());
+        setPropositionForPlans(proposition, proposition.getPlans());
 
         return propositionRepository.save(proposition);
     }
 
-    @PersistenceContext
-    private EntityManager entityManager;
-
     public List<Proposition> getAllPropositions() {
-        List<Proposition> propositions = entityManager.createQuery(
-            "SELECT DISTINCT p FROM Proposition p LEFT JOIN FETCH p.plans", 
-            Proposition.class
-        ).getResultList();
-
-        return propositions;
+        return propositionRepository.findAllWithPlans();
     }
 
     public Proposition getPropositionById(Long id) {
@@ -55,18 +79,18 @@ public class PropositionService {
         Proposition existingProposition = propositionRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Proposition not found"));
 
+        validateUniqueName(proposition.getName(), id);
+        validateDuplicatePlanNames(proposition.getPlans());
+
         existingProposition.setName(proposition.getName());
         existingProposition.setDescription(proposition.getDescription());
         existingProposition.setLineOfBusiness(proposition.getLineOfBusiness());
         existingProposition.setStatus(proposition.getStatus());
 
-        if (proposition.getPlans() != null) {
-            existingProposition.getPlans().clear();
-            
-            for (Plan plan : proposition.getPlans()) {
-                plan.setProposition(existingProposition);
-                existingProposition.getPlans().add(plan);
-            }
+        existingProposition.getPlans().clear();
+        setPropositionForPlans(existingProposition, proposition.getPlans());
+        for (Plan plan : proposition.getPlans()) {
+            existingProposition.getPlans().add(plan);
         }
 
         return propositionRepository.save(existingProposition);
