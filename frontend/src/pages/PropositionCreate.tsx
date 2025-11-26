@@ -77,6 +77,12 @@ export default function PropositionCreate(): JSX.Element {
       return
     }
 
+    if (plans.length === 0) {
+      setErrorMessage("A proposition must have at least one plan")
+      setTimeout(() => setErrorMessage(null), 3000)
+      return
+    }
+
     const payload = {
       ...formState,
       plans: plans.map((p) => ({ name: p.name, basePremium: p.basePremium })),

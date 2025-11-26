@@ -24,10 +24,10 @@ export default ({ mode }: ConfigEnv) => {
     },
     server: {
       open: true,
-      port: 3001,
+      port: 3000,
     },
     preview: {
-      port: 3001,
+      port: 3000,
       open: true,
     },
     build: {

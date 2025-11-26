@@ -63,7 +63,10 @@ export const fetchPropositions = async (): Promise<Proposition[]> => {
     headers: { Accept: "application/json" },
     cache: "no-store",
   })
-  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}))
+    throw new Error(errorData.message || `HTTP ${res.status}`)
+  }
   return res.json()
 }
 
@@ -83,7 +86,10 @@ export const searchPropositions = async (params: PropositionSearchParams): Promi
     headers: { Accept: "application/json" },
     cache: "no-store",
   })
-  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}))
+    throw new Error(errorData.message || `HTTP ${res.status}`)
+  }
   return res.json()
 }
 
@@ -92,7 +98,10 @@ export const fetchPropositionById = async (id: string): Promise<Proposition> => 
     headers: { Accept: "application/json" },
     cache: "no-store",
   })
-  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}))
+    throw new Error(errorData.message || `HTTP ${res.status}`)
+  }
   return res.json()
 }
 
@@ -106,7 +115,10 @@ export const updateProposition = async (
     body: JSON.stringify(payload),
     cache: "no-store",
   });
-  if (!res.ok) throw new Error(`Failed to update proposition, HTTP ${res.status}`);
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}))
+    throw new Error(errorData.message || `Failed to update proposition, HTTP ${res.status}`)
+  }
   return res.json();
 };
 
@@ -116,7 +128,10 @@ export const deleteProposition = async (id: string): Promise<void> => {
     headers: { Accept: "application/json" },
     cache: "no-store",
   })
-  if (!res.ok) throw new Error(`Failed to delete proposition, HTTP ${res.status}`)
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}))
+    throw new Error(errorData.message || `Failed to delete proposition, HTTP ${res.status}`)
+  }
 }
 
 export const createProposition = async (
@@ -128,7 +143,10 @@ export const createProposition = async (
     body: JSON.stringify(payload),
     cache: "no-store",
   })
-  if (!res.ok) throw new Error(`Failed to create proposition, HTTP ${res.status}`)
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}))
+    throw new Error(errorData.message || `Failed to create proposition, HTTP ${res.status}`)
+  }
   return res.json()
 }
 
@@ -137,7 +155,10 @@ export const fetchAveragePremiumByStatus = async (): Promise<AveragePremiumData[
     headers: { Accept: "application/json" },
     cache: "no-store",
   })
-  if (!res.ok) throw new Error(`Failed to fetch average premium data, HTTP ${res.status}`)
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}))
+    throw new Error(errorData.message || `Failed to fetch average premium data, HTTP ${res.status}`)
+  }
   return res.json()
 }
 export const fetchDailyCreatedCount = async (): Promise<DailyCountData[]> => {
@@ -145,6 +166,9 @@ export const fetchDailyCreatedCount = async (): Promise<DailyCountData[]> => {
     headers: { Accept: "application/json" },
     cache: "no-store",
   })
-  if (!res.ok) throw new Error(`Failed to fetch daily created data, HTTP ${res.status}`)
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}))
+    throw new Error(errorData.message || `Failed to fetch daily created data, HTTP ${res.status}`)
+  }
   return res.json()
 }

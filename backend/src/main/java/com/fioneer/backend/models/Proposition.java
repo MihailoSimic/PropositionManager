@@ -1,6 +1,8 @@
 package com.fioneer.backend.models;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
+import jakarta.validation.Valid;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -17,17 +19,21 @@ public class Proposition {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "Proposition name cannot be empty")
     @Column(unique = true, nullable = false)
     private String name;
 
+    @NotNull(message = "Line of Business must be specified")
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private LineOfBusiness lineOfBusiness;
 
+    @NotNull(message = "Status must be specified")
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Status status;
 
+    @Size(max = 1000, message = "Description cannot exceed 1000 characters")
     @Column(length = 1000)
     private String description;
 
@@ -35,6 +41,8 @@ public class Proposition {
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
+    @Valid
+    @NotEmpty(message = "A proposition must have at least one plan")
     @OneToMany(mappedBy = "proposition", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     @JsonManagedReference
     private List<Plan> plans;

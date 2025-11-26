@@ -49,6 +49,7 @@ export default function PropositionDetails(): JSX.Element {
   const [formState, setFormState] = useState<Partial<Proposition>>({});
   const [successMessage, setSuccessMessage] = useState(false);
   const [createdMessage, setCreatedMessage] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [planDialogOpen, setPlanDialogOpen] = useState(false);
   const [editingPlan, setEditingPlan] = useState<PlanInput | null>(null);
   const [newPlan, setNewPlan] = useState({ name: "", basePremium: 0 });
@@ -134,6 +135,13 @@ export default function PropositionDetails(): JSX.Element {
 
   const saveChanges = async () => {
     if (!id) return;
+
+    if (!formState.plans || formState.plans.length === 0) {
+      setErrorMessage("A proposition must have at least one plan");
+      setTimeout(() => setErrorMessage(null), 3000);
+      return;
+    }
+
     try {
       setEditMode(false);
       
@@ -153,10 +161,10 @@ export default function PropositionDetails(): JSX.Element {
       
       setSuccessMessage(true);
       setTimeout(() => setSuccessMessage(false), 3000);
-    } catch (e) {
+    } catch (e: any) {
       setEditMode(true);
-      console.error(e);
-      alert("Failed to save changes");
+      setErrorMessage(e?.message || "Failed to save changes");
+      setTimeout(() => setErrorMessage(null), 3000);
     }
   };
 
@@ -194,6 +202,16 @@ export default function PropositionDetails(): JSX.Element {
             style={{ marginBottom: 16 }}
           >
             Changes saved successfully!
+          </MessageStrip>
+        )}
+
+        {errorMessage && (
+          <MessageStrip 
+            design="Negative" 
+            hideCloseButton
+            style={{ marginBottom: 16 }}
+          >
+            {errorMessage}
           </MessageStrip>
         )}
         
