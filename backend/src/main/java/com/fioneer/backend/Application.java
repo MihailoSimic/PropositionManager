@@ -7,11 +7,17 @@ import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
+import java.io.File;
+
 @SpringBootApplication
 @EnableWebMvc
 public class Application {
 
     public static void main(String[] args) {
+        File dbDir = new File("db");
+        if (!dbDir.exists()) {
+            dbDir.mkdirs();
+        }
         SpringApplication.run(Application.class, args);
     }
 

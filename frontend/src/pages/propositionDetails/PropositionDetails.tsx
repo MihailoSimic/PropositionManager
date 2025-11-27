@@ -26,7 +26,7 @@ export default function PropositionDetails(): JSX.Element {
     queryFn: () => fetchPropositionById(id!),
     enabled: !!id,
     refetchOnWindowFocus: false,
-  });
+  })
 
   const [editMode, setEditMode] = useState(false)
   const [formState, setFormState] = useState<Partial<Proposition>>({})
@@ -87,7 +87,7 @@ export default function PropositionDetails(): JSX.Element {
         }))
       }
 
-      await updateProposition(id, payload);
+      await updateProposition(id, payload)
       queryClient.invalidateQueries({ queryKey: ["proposition", id] })
       queryClient.invalidateQueries({ queryKey: ["propositions"] })
 
@@ -96,7 +96,7 @@ export default function PropositionDetails(): JSX.Element {
       setEditMode(true)
       setErrorMessage(e?.message || "Failed to save changes")
     }
-  };
+  }
 
   if (isLoading) return <div style={{ padding: 24 }}><BusyIndicator active /></div>
   if (isError) return <MessageStrip design="Negative" hideCloseButton>Error: {String(error)}</MessageStrip>
@@ -189,8 +189,8 @@ export default function PropositionDetails(): JSX.Element {
                     design="Negative"
                     icon="decline"
                     onClick={() => {
-                      setEditMode(false);
-                      setFormState({ ...data });
+                      setEditMode(false)
+                      setFormState({ ...data })
                     }}
                   >
                     Cancel
