@@ -98,3 +98,14 @@ docker compose down
 ```
 
 The compose setup will create any missing `backend/db` path and initialize an empty SQLite database file if needed.
+
+## 🧪 Running Tests
+
+### Cypress E2E Tests
+
+From the `frontend` directory:
+
+```bash
+# Open Cypress Test Runner (interactive mode)
+npx cypress open
+```

@@ -61,7 +61,7 @@ describe('Home Component', () => {
 
     cy.wait('@getDaily')
     cy.wait('@getPremiumError')
-    cy.contains('Failed to load analytics data').should('be.visible')
+    cy.contains('Failed to load average premium data').should('be.visible')
   })
 
   it('should display chart titles and render charts with data', () => {
