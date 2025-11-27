@@ -7,6 +7,8 @@ import PropositionDetails from "pages/propositionDetails/PropositionDetails"
 import PropositionCreate from "pages/propositionCreate/PropositionCreate"
 import PageNotFound from "pages/pageNotFound/PageNotFound"
 
+import "@ui5/webcomponents/dist/Assets.js";
+
 function App() {
   return (
     <BrowserRouter>

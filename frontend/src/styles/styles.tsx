@@ -8,13 +8,85 @@ export const headerButtonStyle: CSSProperties & Record<string, any> = {
   ["--sapContent_IconColor"]: "#fff",
 }
 
+export const appRootStyle: CSSProperties = {
+  minHeight: "100vh",
+  display: "flex",
+  flexDirection: "column",
+}
+
+export const appHeaderStyle: CSSProperties & Record<string, any> = {
+  position: "sticky",
+  top: 0,
+  zIndex: 50,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: 16,
+  padding: "0.6rem 1rem",
+  background: "linear-gradient(90deg,#1f3b8a 0%, #3760b6 100%)",
+  boxShadow: "0 6px 18px rgba(19,41,75,0.18)",
+}
+
+export const brandStyle: CSSProperties = {
+  display: "flex",
+  alignItems: "center",
+  gap: 12,
+  cursor: "pointer",
+  minWidth: 0,
+}
+
+export const logoStyle: CSSProperties = {
+  width: 44,
+  height: 44,
+  borderRadius: 10,
+  background:
+    "radial-gradient(circle at 30% 30%, #ffd166 0%, #f5a623 40%, #e76f51 100%)",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  boxShadow: "0 4px 10px rgba(0,0,0,0.15)",
+  flexShrink: 0,
+}
+
+export const logoTextStyle: CSSProperties = {
+  fontWeight: 700,
+  color: "#1b1f3a",
+}
+
+export const brandTextStyle: CSSProperties = {
+  display: "flex",
+  flexDirection: "column",
+  minWidth: 0,
+}
+
+export const appHeaderTitleStyle: CSSProperties = {
+  fontSize: 20,
+  fontWeight: 700,
+  color: "#fff",
+  whiteSpace: "nowrap",
+  textOverflow: "ellipsis",
+  overflow: "hidden",
+}
+
+export const appHeaderSubtitleStyle: CSSProperties = {
+  color: "rgba(255,255,255,0.75)",
+  marginTop: 2,
+}
+
+export const headerButtonsContainerStyle: CSSProperties = {
+  display: "flex",
+  alignItems: "center",
+  gap: 12,
+}
+
 export const mainStyle: CSSProperties & Record<string, any> = {
   flex: 1,
   padding: 24,
   boxSizing: "border-box",
   background: "linear-gradient(135deg, #d9eefc 0%, #f3fbff 100%)",
   backgroundBlendMode: "normal",
-  minHeight: "calc(100vh - 72px)",
+  minHeight: 0,
+  overflow: 'auto',
 }
 
 export const tableStyle: CSSProperties & Record<string, any> = {
@@ -31,11 +103,13 @@ export const tableStyle: CSSProperties & Record<string, any> = {
 }
 
 export const pageWrapperStyle: CSSProperties = {
-  minHeight: "100%",
+  minHeight: "80vh",
   display: "flex",
   justifyContent: "center",
+  alignItems: "flex-start",
   padding: 24,
   boxSizing: "border-box",
+  marginBottom: 48,
 }
 
 export const pageContainerStyle: CSSProperties = {
@@ -46,6 +120,12 @@ export const pageContainerStyle: CSSProperties = {
   boxShadow: "0 10px 30px rgba(31,59,138,0.08)",
   padding: 32,
   border: "1px solid rgba(31,59,138,0.08)",
+  display: 'flex',
+  flexDirection: 'column',
+  height: 'auto',
+  flex: 1,
+  minHeight: 0,
+  outline: '2px dashed rgba(0,0,255,0.35)',
 }
 
 export const pageTitleStyle: CSSProperties = {

@@ -150,8 +150,11 @@ export const createProposition = async (
   return res.json()
 }
 
-export const fetchAveragePremiumByStatus = async (): Promise<AveragePremiumData[]> => {
-  const res = await fetch(`${BASE}/api/analytics/average-premium-by-status`, {
+export const fetchAveragePremiumByStatus = async (status?: string): Promise<AveragePremiumData[]> => {
+  const params = new URLSearchParams()
+  if (status) params.append('status', status)
+  const url = `${BASE}/api/analytics/average-premium-by-status${params.toString() ? `?${params.toString()}` : ''}`
+  const res = await fetch(url, {
     headers: { Accept: "application/json" },
     cache: "no-store",
   })
@@ -161,8 +164,12 @@ export const fetchAveragePremiumByStatus = async (): Promise<AveragePremiumData[
   }
   return res.json()
 }
-export const fetchDailyCreatedCount = async (): Promise<DailyCountData[]> => {
-  const res = await fetch(`${BASE}/api/analytics/daily-created-propositions`, {
+export const fetchDailyCreatedCount = async (startDate?: string, endDate?: string): Promise<DailyCountData[]> => {
+  const params = new URLSearchParams()
+  if (startDate) params.append('startDate', startDate)
+  if (endDate) params.append('endDate', endDate)
+  const url = `${BASE}/api/analytics/daily-created-propositions${params.toString() ? `?${params.toString()}` : ''}`
+  const res = await fetch(url, {
     headers: { Accept: "application/json" },
     cache: "no-store",
   })

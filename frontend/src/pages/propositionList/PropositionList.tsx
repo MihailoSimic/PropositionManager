@@ -1,4 +1,5 @@
 import "@ui5/webcomponents-icons/dist/AllIcons.js"
+import "@ui5/webcomponents-fiori/dist/illustrations/NoData.js"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { searchPropositions, deleteProposition, PropositionSearchParams } from "api/api"
 import {

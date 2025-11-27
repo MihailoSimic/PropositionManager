@@ -171,17 +171,13 @@ describe('PropositionDetails Component', () => {
 
     cy.wait('@getProposition')
     
-    // Enter edit mode
     cy.get('ui5-button').contains('Edit').shadow().find('button').click()
     
-    // Modify fields
     cy.get('ui5-input').first().shadow().find('input').clear().type('Updated Name')
     cy.get('ui5-textarea').shadow().find('textarea').clear().type('Updated description')
     
-    // Save changes
     cy.get('ui5-button').contains('Save').shadow().find('button').click()
     
-    // Verify success message
     cy.wait('@updateProposition')
     cy.get('ui5-message-strip', { timeout: 1000 }).should('be.visible')
     cy.contains('Changes saved successfully!').should('be.visible')

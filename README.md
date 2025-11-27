@@ -2,17 +2,6 @@
 
 A full-stack web application for managing insurance propositions and plans, built with Spring Boot and React.
 
-## 📋 Table of Contents
-
-- [Overview](#overview)
-- [Tech Stack](#tech-stack)
-- [Prerequisites](#prerequisites)
-- [Installation](#installation)
-- [Running the Application](#running-the-application)
-- [API Documentation](#api-documentation)
-- [Project Structure](#project-structure)
-- [Features](#features)
-
 ## 🎯 Overview
 
 This application provides a comprehensive solution for managing insurance propositions, including:
@@ -28,18 +17,13 @@ This application provides a comprehensive solution for managing insurance propos
 ### Backend
 - **Java 17**
 - **Spring Boot 3.5.5**
-- **Spring Data JPA** - Data access layer
-- **Hibernate** - ORM framework
 - **SQLite** - Embedded database
 - **Springdoc OpenAPI** - API documentation (Swagger)
-- **Maven** - Build tool
 
 ### Frontend
 - **React 18** with TypeScript
 - **TanStack Query v5** - Data fetching and caching
-- **React Router** - Navigation
 - **UI5 Web Components React** - UI component library
-- **Recharts** - Data visualization
 - **Vite** - Build tool
 
 ## 📦 Prerequisites
@@ -47,15 +31,10 @@ This application provides a comprehensive solution for managing insurance propos
 Before running the application, ensure you have the following installed:
 
 - **Java Development Kit (JDK) 17 or higher**
-  - Download from [Oracle](https://www.oracle.com/java/technologies/downloads/) or [OpenJDK](https://openjdk.org/)
   - Verify installation: `java -version`
 
 - **Node.js 18 or higher** and **npm**
-  - Download from [nodejs.org](https://nodejs.org/)
   - Verify installation: `node -v` and `npm -v`
-
-- **Git** (for cloning the repository)
-  - Download from [git-scm.com](https://git-scm.com/)
 
 ## 🚀 Installation
 
@@ -106,29 +85,16 @@ The frontend application will start on **http://localhost:3000**
 - **Backend API**: http://localhost:8080
 - **Swagger UI**: http://localhost:8080/swagger-ui.html
 
-## ✨ Features
+## 🐳 Running with Docker
 
-### Backend Features
-- ✅ RESTful API with full CRUD operations
-- ✅ Advanced search with dynamic filtering
-- ✅ Pagination and sorting
-- ✅ Data validation (unique names, required plans)
-- ✅ Custom exception handling with meaningful error messages
-- ✅ Swagger/OpenAPI documentation
-- ✅ Analytics endpoints for dashboard
+If you prefer to run the app with Docker, install Docker (and Docker Compose), open a terminal in the project root and run:
 
-### Frontend Features
-- ✅ Responsive UI with SAP Fiori design
-- ✅ Real-time search with field selection
-- ✅ Sortable columns with backend integration
-- ✅ Pagination controls with configurable page sizes
-- ✅ Form validation with user-friendly error messages
-- ✅ Analytics dashboard with charts
-- ✅ Plan management within propositions
-- ✅ Optimistic UI updates with TanStack Query
+```bash
+# Build images and start backend + frontend (in background)
+docker compose up --build
 
-### Validation Rules
-- Proposition name must be unique
-- At least one plan is required per proposition
-- Plan name and base premium are required
-- Base premium must be greater than 0s
+# Stop and remove containers
+docker compose down
+```
+
+The compose setup will create any missing `backend/db` path and initialize an empty SQLite database file if needed.
