@@ -13,7 +13,8 @@ import {
   Option,
   Input,
   FlexBox,
-  Title
+  Title,
+  IllustratedMessage
 } from "@ui5/webcomponents-react"
 import { useNavigate } from "react-router-dom"
 import { useState } from "react"
@@ -281,9 +282,25 @@ export default function PropositionsList() {
       </FlexBox>
       
       {tableData.length === 0 ? (
-        <MessageStrip design="Information" hideCloseButton style={{ marginTop: 16 }}>
-          No propositions found. {activeSearchValue ? "Try adjusting your search." : "Create one to get started."}
-        </MessageStrip>
+        <div style={{ 
+          display: "flex", 
+          justifyContent: "center", 
+          alignItems: "center",
+          minHeight: "300px",
+          background: "white",
+          borderRadius: 8,
+          marginTop: 16
+        }}>
+          <IllustratedMessage
+            name="NoData"
+            titleText={activeSearchValue ? "No results found" : "No propositions yet"}
+            subtitleText={
+              activeSearchValue 
+                ? "Try adjusting your search criteria." 
+                : "Create your first proposition to get started."
+            }
+          />
+        </div>
       ) : (
         <div
           style={{
