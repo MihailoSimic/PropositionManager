@@ -10,6 +10,8 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -21,10 +23,11 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/propositions")
-@Tag(name = "Propositions", description = "API for managing insurance propositions")
+@Tag(name = "Propositions", description = "Managing insurance propositions")
 public class PropositionController {
 
     private final PropositionService propositionService;
+    private static final Logger log = LoggerFactory.getLogger(PropositionController.class);
 
     public PropositionController(PropositionService propositionService) {
         this.propositionService = propositionService;
@@ -38,7 +41,26 @@ public class PropositionController {
         @ApiResponse(responseCode = "400", description = "Invalid input - duplicate name or missing plans",
             content = @Content)
     })
-    public ResponseEntity<Proposition> createProposition(@Valid @RequestBody Proposition proposition) {
+        @io.swagger.v3.oas.annotations.parameters.RequestBody(
+                description = "Example payload for creating a proposition",
+                required = true,
+                content = @Content(mediaType = "application/json",
+                        examples = @io.swagger.v3.oas.annotations.media.ExampleObject(value = """
+                        {
+                            "name": "Test Proposition X",
+                            "lineOfBusiness": "AUTO",
+                            "status": "DRAFT",
+                            "description": "Sample description",
+                            "plans": [
+                                {
+                                    "name": "Default Plan",
+                                    "basePremium": 10.00
+                                }
+                            ]
+                        }
+                        """))
+        )
+        public ResponseEntity<Proposition> createProposition(@Valid @org.springframework.web.bind.annotation.RequestBody Proposition proposition) {
         Proposition created = propositionService.createProposition(proposition);
         return new ResponseEntity<>(created, HttpStatus.CREATED);
     }
@@ -47,7 +69,9 @@ public class PropositionController {
     @Operation(summary = "Get all propositions", description = "Retrieves all propositions with their associated plans")
     @ApiResponse(responseCode = "200", description = "Successfully retrieved all propositions")
     public ResponseEntity<List<Proposition>> getAllPropositions() {
+        log.info("GET /propositions - retrieving all propositions");
         List<Proposition> propositions = propositionService.getAllPropositions();
+        log.info("GET /propositions - returned {} propositions", propositions == null ? 0 : propositions.size());
         return new ResponseEntity<>(propositions, HttpStatus.OK);
     }
 
@@ -60,9 +84,12 @@ public class PropositionController {
     })
     public ResponseEntity<Proposition> getPropositionById(
             @Parameter(description = "ID of the proposition to retrieve") @PathVariable Long id) {
-        Proposition proposition = propositionService.getPropositionById(id);
+        log.info("GET /propositions/{} - retrieving proposition", id);
+        Proposition proposition = propositionService.getPropositionByIdOrThrow(id);
+        log.info("GET /propositions/{} - found proposition name={}", id, proposition.getName());
         return new ResponseEntity<>(proposition, HttpStatus.OK);
     }
+
     @PutMapping("/{id}")
     @Operation(summary = "Update proposition", description = "Updates an existing proposition with new data")
     @ApiResponses(value = {
@@ -71,12 +98,32 @@ public class PropositionController {
         @ApiResponse(responseCode = "400", description = "Invalid input - duplicate name or missing plans", content = @Content),
         @ApiResponse(responseCode = "404", description = "Proposition not found", content = @Content)
     })
-    public ResponseEntity<Proposition> updateProposition(
-            @Parameter(description = "ID of the proposition to update") @PathVariable Long id,
-            @Valid @RequestBody Proposition proposition) {
-        Proposition updated = propositionService.updateProposition(id, proposition);
-        return new ResponseEntity<>(updated, HttpStatus.OK);
-    }
+        @io.swagger.v3.oas.annotations.parameters.RequestBody(
+                description = "Example payload for updating a proposition",
+                required = true,
+                content = @Content(mediaType = "application/json",
+                        examples = @io.swagger.v3.oas.annotations.media.ExampleObject(value = """
+                        {
+                            "name": "Test Proposition X - Updated",
+                            "lineOfBusiness": "AUTO",
+                            "status": "ACTIVE",
+                            "description": "Updated description",
+                            "plans": [
+                                {
+                                    "name": "Basic Plan",
+                                    "basePremium": 34.99
+                                }
+                            ]
+                        }
+                        """))
+        )
+        public ResponseEntity<Proposition> updateProposition(
+                @Parameter(description = "ID of the proposition to update") @PathVariable Long id,
+                @Valid @org.springframework.web.bind.annotation.RequestBody Proposition proposition) {
+            Proposition updated = propositionService.updateProposition(id, proposition);
+            return new ResponseEntity<>(updated, HttpStatus.OK);
+        }
+    
     @DeleteMapping("/{id}")
     @Operation(summary = "Delete proposition", description = "Deletes a proposition by its ID")
     @ApiResponses(value = {
@@ -114,6 +161,8 @@ public class PropositionController {
             ? Sort.Direction.ASC 
             : Sort.Direction.DESC;
         
+        log.info("GET /propositions/search - search_by='{}' search_value='{}' status='{}' lineOfBusiness='{}' page={} size={} sort={} ",
+            search_by, search_value, status, lineOfBusiness, page, size, sortBy + " " + sortDirection);
         Pageable pageable = PageRequest.of(page, size, Sort.by(direction, sortBy));
         
         Page<Proposition> propositions = propositionService.getPropositionsWithFilters(

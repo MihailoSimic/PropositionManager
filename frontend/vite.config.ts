@@ -23,7 +23,8 @@ export default ({ mode }: ConfigEnv) => {
       format: 'es',
     },
     server: {
-      open: true,
+      open: false,
+      host: true,
       port: 3000,
     },
     preview: {
