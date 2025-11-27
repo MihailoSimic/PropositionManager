@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState } from "react"
 import {
 	Form,
 	FormItem,
@@ -100,8 +100,8 @@ export default function PropositionForm({
 		id: p.id || p.tempId,
 		name: p.name,
 		basePremium: `$${p.basePremium.toFixed(2)}`,
-		_original: p,
-	}));
+		_original: p
+	}))
 
 	return (
 		<div style={{ display: "flex", gap: 20, marginTop: 8, flexDirection: "row", flexWrap: "wrap" }}>
@@ -174,7 +174,15 @@ export default function PropositionForm({
 				<div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
 					<Title level="H4" style={{ marginTop: 6, color: "#0f2a57" }}>Plans</Title>
 					{editMode && (
-						<Button design="Transparent" icon="add" onClick={() => { setEditingPlan(null); setNewPlan({ name: "", basePremium: 0 }); setPlanDialogOpen(true); }}>
+						<Button 
+							design="Transparent"
+							icon="add"
+							onClick={() => {
+								setEditingPlan(null)
+								setNewPlan({ name: "", basePremium: 0 })
+								setPlanDialogOpen(true)
+							}}
+						>
 							Add Plan
 						</Button>
 					)}
@@ -236,7 +244,11 @@ export default function PropositionForm({
 						<>
 							<Button 
 								design="Transparent"
-								onClick={() => { setPlanDialogOpen(false); setEditingPlan(null); setPlanErrors({}); }}
+								onClick={() => { 
+									setPlanDialogOpen(false)
+									setEditingPlan(null)
+									setPlanErrors({})
+								}}
 							>
 								Cancel
 							</Button>
@@ -275,5 +287,5 @@ export default function PropositionForm({
 				</Dialog>
 			</div>
 		</div>
-	);
+	)
 }

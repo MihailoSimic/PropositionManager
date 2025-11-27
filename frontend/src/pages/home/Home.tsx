@@ -1,5 +1,5 @@
 import "@ui5/webcomponents-icons/dist/AllIcons.js"
-import "@ui5/webcomponents/dist/DatePicker.js";
+import "@ui5/webcomponents/dist/DatePicker.js"
 import { Title, Select, Option, Button, DatePicker } from "@ui5/webcomponents-react"
 import { pageWrapperStyle, pageContainerStyle, pageTitleStyle } from "styles/styles"
 import AveragePremiumChart from "../../components/analytics/AveragePremiumChart"
@@ -37,7 +37,6 @@ export default function Home() {
         const d = ymd[3].padStart(2, '0')
         return `${y}-${m}-${d}`
       }
-      // As a last resort try Date parse fallback -> ISO date
       const parsed = new Date(str)
       if (!isNaN(parsed.getTime())) {
         return parsed.toISOString().slice(0, 10)
@@ -81,7 +80,14 @@ export default function Home() {
                   <Option value="DRAFT">DRAFT</Option>
                 </Select>
                 <Button design="Emphasized" onClick={applyPremium}>Apply</Button>
-                <Button design="Transparent" onClick={() => { setStatusFilter(undefined); setAppliedStatus(undefined); }}>Clear</Button>
+                <Button
+                  design="Transparent"
+                  onClick={() => { 
+                    setStatusFilter(undefined)
+                    setAppliedStatus(undefined)
+                  }}>
+                    Clear
+                </Button>
               </div>
             </div>
 
@@ -119,12 +125,14 @@ export default function Home() {
               <DatePicker
                 value={startDate ?? ""}
                 onChange={(e: any) => setStartDate(e?.detail?.value || undefined)}
+                placeholder="Start date"
                 style={{ minWidth: 140 }}
               />
               <span style={{ color: "#888" }}>—</span>
               <DatePicker
                 value={endDate ?? ""}
                 onChange={(e: any) => setEndDate(e?.detail?.value || undefined)}
+                placeholder="End date"
                 style={{ minWidth: 140 }}
               />
             </div>
