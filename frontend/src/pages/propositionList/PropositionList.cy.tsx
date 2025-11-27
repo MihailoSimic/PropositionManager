@@ -132,7 +132,7 @@ describe('PropositionList Component', () => {
     )
 
     cy.wait('@getPropositions')
-    cy.contains('No propositions found').should('be.visible')
+    cy.contains('No propositions yet').should('be.visible')
   })
 
   it('should delete proposition successfully', () => {

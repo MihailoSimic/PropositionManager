@@ -1,76 +1,60 @@
-import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { BusyIndicator, MessageStrip, Title } from "@ui5/webcomponents-react";
-import "@ui5/webcomponents-icons/dist/AllIcons.js";
-import { fetchAveragePremiumByStatus, fetchDailyCreatedCount } from "api/api";
-import { pageWrapperStyle, pageContainerStyle, pageTitleStyle } from "styles/styles";
-import {
-  BarChart,
-  Bar,
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer,
-} from "recharts";
+import "@ui5/webcomponents-icons/dist/AllIcons.js"
+import "@ui5/webcomponents/dist/DatePicker.js";
+import { Title, Select, Option, Button, DatePicker } from "@ui5/webcomponents-react"
+import { pageWrapperStyle, pageContainerStyle, pageTitleStyle } from "styles/styles"
+import AveragePremiumChart from "../../components/analytics/AveragePremiumChart"
+import DailyCreatedChart from "../../components/analytics/DailyCreatedChart"
+import { useState } from "react"
 
 export default function Home() {
-  const [showError, setShowError] = useState(true);
 
-  const { data: premiumData, isLoading: loadingPremium, isError: errorPremium } = useQuery({
-    queryKey: ["averagePremium"],
-    queryFn: fetchAveragePremiumByStatus,
-  });
-
-  const { data: dailyData, isLoading: loadingDaily, isError: errorDaily } = useQuery({
-    queryKey: ["dailyCreated"],
-    queryFn: fetchDailyCreatedCount,
-  });
-
-  if (loadingPremium || loadingDaily) {
-    return (
-      <div style={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "400px" }}>
-        <BusyIndicator active />
-      </div>
-    );
-  }
-
-  const hasError = errorPremium || errorDaily;
-
-  const barChartData = (premiumData || []).map((item) => ({
-    status: item.status,
-    premium: item.avgPremium || 0,
-  }));
-
-  const lineChartData = (dailyData || []).map((item) => {
-  const [y, m, d] = item.date;
-  const dateStr = new Date(Number(y), Number(m) - 1, Number(d)).toISOString().slice(0, 10);
+  const [statusFilter, setStatusFilter] = useState<string | undefined>(undefined)
+  const [startDate, setStartDate] = useState<string | undefined>(undefined)
+  const [endDate, setEndDate] = useState<string | undefined>(undefined)
   
-  return {
-    date: dateStr,
-    count: item.count,
-  };
-});
+  const [appliedStatus, setAppliedStatus] = useState<string | undefined>(undefined)
+  const [appliedStartDate, setAppliedStartDate] = useState<string | undefined>(undefined)
+  const [appliedEndDate, setAppliedEndDate] = useState<string | undefined>(undefined)
+
+  const applyPremium = () => setAppliedStatus(statusFilter)
+  const applyDaily = () => {
+    const parseToIso = (s?: string | null) => {
+      if (!s) return undefined
+      let str = String(s).trim()
+      str = str.replace(/\.+$/g, '').trim()
+      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str
+      const dmy = str.match(/^(\d{1,2})\D+(\d{1,2})\D+(\d{4})$/)
+      if (dmy) {
+        const d = dmy[1].padStart(2, '0')
+        const m = dmy[2].padStart(2, '0')
+        const y = dmy[3]
+        return `${y}-${m}-${d}`
+      }
+      const ymd = str.match(/^(\d{4})\D+(\d{1,2})\D+(\d{1,2})$/)
+      if (ymd) {
+        const y = ymd[1]
+        const m = ymd[2].padStart(2, '0')
+        const d = ymd[3].padStart(2, '0')
+        return `${y}-${m}-${d}`
+      }
+      // As a last resort try Date parse fallback -> ISO date
+      const parsed = new Date(str)
+      if (!isNaN(parsed.getTime())) {
+        return parsed.toISOString().slice(0, 10)
+      }
+      return undefined
+    }
+
+    const ps = parseToIso(startDate ?? undefined)
+    const pe = parseToIso(endDate ?? undefined)
+      setAppliedStartDate(ps ?? (startDate ?? undefined))
+      setAppliedEndDate(pe ?? (endDate ?? undefined))
+  }
 
   return (
     <div style={pageWrapperStyle}>
       <div style={pageContainerStyle}>
-        {hasError && showError && (
-          <MessageStrip 
-            design="Negative" 
-            onClose={() => setShowError(false)}
-            style={{ marginBottom: 16 }}
-          >
-            Failed to load analytics data
-          </MessageStrip>
-        )}
-
-        <Title style={pageTitleStyle}>
-          Home Page - Analytics
-        </Title>
+        <Title style={pageTitleStyle}>Home Page - Analytics</Title>
 
       <div
         style={{
@@ -87,46 +71,21 @@ export default function Home() {
             boxShadow: "0 4px 12px rgba(31,59,138,0.08)",
           }}
         >
-          <Title level="H4" style={{ marginBottom: 16, color: "#0f2a57" }}>
-            Average Premium by Status
-          </Title>
-          {barChartData.length > 0 ? (
-            <ResponsiveContainer width="100%" height={350}>
-              <BarChart data={barChartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" />
-                <XAxis
-                  dataKey="status"
-                  tick={{ fill: "#486582", fontSize: 12 }}
-                  axisLine={{ stroke: "#ccc" }}
-                />
-                <YAxis
-                  tick={{ fill: "#486582", fontSize: 12 }}
-                  axisLine={{ stroke: "#ccc" }}
-                  label={{ value: "Premium ($)", angle: -90, position: "insideLeft", fill: "#486582" }}
-                />
-                <Tooltip
-                  contentStyle={{
-                    background: "#fff",
-                    border: "1px solid #ccc",
-                    borderRadius: 8,
-                    fontSize: 14,
-                  }}
-                  formatter={(value: number) => [`$${value.toFixed(2)}`, "Avg Premium"]}
-                />
-                <Legend wrapperStyle={{ fontSize: 14, color: "#486582" }} />
-                <Bar
-                  dataKey="premium"
-                  fill="#3760b6"
-                  radius={[8, 8, 0, 0]}
-                  name="Average Premium"
-                />
-              </BarChart>
-            </ResponsiveContainer>
-          ) : (
-            <div style={{ padding: 60, textAlign: "center", color: "#667085" }}>
-              No data available
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
+              <Title level="H4" style={{ marginBottom: 0, color: "#0f2a57" }}>Average Premium by Status</Title>
+              <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                <Select value={statusFilter ?? ""} onChange={(e: any) => setStatusFilter(e?.detail?.selectedOption?.value ?? undefined)} style={{ minWidth: 160 }}>
+                  <Option value="">All statuses</Option>
+                  <Option value="ACTIVE">ACTIVE</Option>
+                  <Option value="INACTIVE">INACTIVE</Option>
+                  <Option value="DRAFT">DRAFT</Option>
+                </Select>
+                <Button design="Emphasized" onClick={applyPremium}>Apply</Button>
+                <Button design="Transparent" onClick={() => { setStatusFilter(undefined); setAppliedStatus(undefined); }}>Clear</Button>
+              </div>
             </div>
-          )}
+
+            <AveragePremiumChart status={appliedStatus} />
         </div>
 
         <div
@@ -137,56 +96,44 @@ export default function Home() {
             boxShadow: "0 4px 12px rgba(31,59,138,0.08)",
           }}
         >
-          <Title level="H4" style={{ marginBottom: 16, color: "#0f2a57" }}>
-            Propositions Created Per Day
-          </Title>
-          {lineChartData.length > 0 ? (
-            <ResponsiveContainer width="100%" height={350}>
-              <LineChart data={lineChartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" />
-                <XAxis
-                  dataKey="date"
-                  tick={{ fill: "#486582", fontSize: 11 }}
-                  axisLine={{ stroke: "#ccc" }}
-                  angle={-15}
-                  textAnchor="end"
-                  height={60}
-                />
-                <YAxis
-                  tick={{ fill: "#486582", fontSize: 12 }}
-                  axisLine={{ stroke: "#ccc" }}
-                  label={{ value: "Count", angle: -90, position: "insideLeft", fill: "#486582" }}
-                  allowDecimals={false}
-                />
-                <Tooltip
-                  contentStyle={{
-                    background: "#fff",
-                    border: "1px solid #ccc",
-                    borderRadius: 8,
-                    fontSize: 14,
+          <div style={{ marginBottom: 12 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <Title level="H4" style={{ marginBottom: 0, color: "#0f2a57" }}>Propositions Created Per Day</Title>
+              <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                <Button design="Emphasized" onClick={applyDaily}>Apply</Button>
+                <Button
+                  design="Transparent"
+                  onClick={() => {
+                    setStartDate(undefined)
+                    setEndDate(undefined)
+                    setAppliedStartDate(undefined)
+                    setAppliedEndDate(undefined)
                   }}
-                  formatter={(value: number) => [value, "Created"]}
-                />
-                <Legend wrapperStyle={{ fontSize: 14, color: "#486582" }} />
-                <Line
-                  type="monotone"
-                  dataKey="count"
-                  stroke="#1f3b8a"
-                  strokeWidth={3}
-                  dot={{ fill: "#3760b6", r: 5 }}
-                  activeDot={{ r: 7 }}
-                  name="Created Propositions"
-                />
-              </LineChart>
-            </ResponsiveContainer>
-          ) : (
-            <div style={{ padding: 60, textAlign: "center", color: "#667085" }}>
-              No data available
+                >
+                  Clear
+                </Button>
+              </div>
             </div>
-          )}
+
+            <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginTop: 8 }}>
+              <DatePicker
+                value={startDate ?? ""}
+                onChange={(e: any) => setStartDate(e?.detail?.value || undefined)}
+                style={{ minWidth: 140 }}
+              />
+              <span style={{ color: "#888" }}>—</span>
+              <DatePicker
+                value={endDate ?? ""}
+                onChange={(e: any) => setEndDate(e?.detail?.value || undefined)}
+                style={{ minWidth: 140 }}
+              />
+            </div>
+          </div>
+
+          <DailyCreatedChart startDate={appliedStartDate} endDate={appliedEndDate} />
         </div>
       </div>
       </div>
     </div>
-  );
+  )
 }
